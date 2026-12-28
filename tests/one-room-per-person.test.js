@@ -98,3 +98,42 @@ test('T5b (tiêu chí 5): đặt lặp mà tất cả các tuần đều vướn
   assert.match(res.body.error, /phòng khác/i);
   assert.equal((await app.listBookings()).filter((item) => item.title === 'Chuỗi trùng ở Trúc').length, 0);
 });
+
+test('T6a (bổ sung): giao nhau lệch giờ bắt đầu về sau (09:30–10:30 đè 09:00–10:00) bị từ chối 409', async () => {
+  assert.equal((await app.book({roomId: 1, owner: 'Nam', date: '2099-12-01', startTime: '09:00', endTime: '10:00', title: 'Lịch gốc 6a'})).status, 201);
+  const res = await app.book({roomId: 2, owner: 'Nam', date: '2099-12-01', startTime: '09:30', endTime: '10:30', title: 'Lệch sau 6a'});
+  assert.equal(res.status, 409);
+  assert.match(res.body.error, /phòng khác/i);
+});
+
+test('T6b (bổ sung): giao nhau bắt đầu sớm hơn (08:30–09:30 đè 09:00–10:00) bị từ chối 409', async () => {
+  assert.equal((await app.book({roomId: 1, owner: 'Nam', date: '2099-12-02', startTime: '09:00', endTime: '10:00', title: 'Lịch gốc 6b'})).status, 201);
+  const res = await app.book({roomId: 2, owner: 'Nam', date: '2099-12-02', startTime: '08:30', endTime: '09:30', title: 'Lệch trước 6b'});
+  assert.equal(res.status, 409);
+  assert.match(res.body.error, /phòng khác/i);
+});
+
+test('T6c (bổ sung): khung giờ bao trùm hoặc nằm lọt bên trong (08:30–10:30, 09:15–09:45) bị từ chối 409', async () => {
+  assert.equal((await app.book({roomId: 1, owner: 'Nam', date: '2099-12-03', startTime: '09:00', endTime: '10:00', title: 'Lịch gốc 6c'})).status, 201);
+  const outer = await app.book({roomId: 2, owner: 'Nam', date: '2099-12-03', startTime: '08:30', endTime: '10:30', title: 'Bao trùm 6c'});
+  assert.equal(outer.status, 409);
+  const inner = await app.book({roomId: 3, owner: 'Nam', date: '2099-12-03', startTime: '09:15', endTime: '09:45', title: 'Lọt trong 6c'});
+  assert.equal(inner.status, 409);
+});
+
+test('T6d (bổ sung): đặt lặp hằng tuần vướng lệch giờ (09:30–10:30 đè 09:00–10:00) bị từ chối 409', async () => {
+  assert.equal((await app.book({roomId: 1, owner: 'Nam', date: '2099-12-15', startTime: '09:00', endTime: '10:00', title: 'Lịch gốc 6d'})).status, 201);
+  const res = await app.book({
+    roomId: 2,
+    owner: 'Nam',
+    date: '2099-12-08',
+    startTime: '09:30',
+    endTime: '10:30',
+    title: 'Chuỗi lệch giờ 6d',
+    repeatWeekly: true,
+    weeks: 3,
+  });
+  assert.equal(res.status, 409);
+  assert.equal(res.body.partialConflict, true);
+  assert.deepEqual(res.body.ownerConflictDates, ['2099-12-15']);
+});
