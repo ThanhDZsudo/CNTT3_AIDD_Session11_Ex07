@@ -1,0 +1,158 @@
+=== git status (RED step) ===
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	tests/one-room-per-person.test.js
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+=== npm test (RED step) ===
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 252.5312
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 6.0912
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 15.2562
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 20.5477
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 19.0672
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 12.2546
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 24.3516
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 3.2004
+  type: 'test'
+  ...
+# Subtest: T1 (tiêu chí 1): người khác đặt cùng giờ khác phòng thì được
+ok 9 - T1 (tiêu chí 1): người khác đặt cùng giờ khác phòng thì được
+  ---
+  duration_ms: 308.8296
+  type: 'test'
+  ...
+# Subtest: T2 (tiêu chí 2): cùng người đặt hai phòng cùng khung giờ bị từ chối 409 với thông báo khác lỗi trùng phòng
+not ok 10 - T2 (tiêu chí 2): cùng người đặt hai phòng cùng khung giờ bị từ chối 409 với thông báo khác lỗi trùng phòng
+  ---
+  duration_ms: 21.3674
+  type: 'test'
+  location: 'E:\\BaiTap\\AIDrivenSoftwareDevelopment\\SS12\\homework-session-11-bank\\ex07\\app\\tests\\one-room-per-person.test.js:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    201 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/BaiTap/AIDrivenSoftwareDevelopment/SS12/homework-session-11-bank/ex07/app/tests/one-room-per-person.test.js:18:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T3 (tiêu chí 3): cùng người đặt hai phòng ở khung giờ liền kề đều được nhận
+ok 11 - T3 (tiêu chí 3): cùng người đặt hai phòng ở khung giờ liền kề đều được nhận
+  ---
+  duration_ms: 32.4349
+  type: 'test'
+  ...
+# Subtest: T4 (tiêu chí 4): lịch đã hủy của cùng người không tính là đang giữ phòng
+ok 12 - T4 (tiêu chí 4): lịch đã hủy của cùng người không tính là đang giữ phòng
+  ---
+  duration_ms: 43.287
+  type: 'test'
+  ...
+# Subtest: T5a (tiêu chí 5): đặt lặp vướng một tuần do người đặt đã giữ phòng khác báo xung đột, chưa lưu và có thể đặt tuần còn trống
+not ok 13 - T5a (tiêu chí 5): đặt lặp vướng một tuần do người đặt đã giữ phòng khác báo xung đột, chưa lưu và có thể đặt tuần còn trống
+  ---
+  duration_ms: 17.508
+  type: 'test'
+  location: 'E:\\BaiTap\\AIDrivenSoftwareDevelopment\\SS12\\homework-session-11-bank\\ex07\\app\\tests\\one-room-per-person.test.js:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    201 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/BaiTap/AIDrivenSoftwareDevelopment/SS12/homework-session-11-bank/ex07/app/tests/one-room-per-person.test.js:53:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T5b (tiêu chí 5): đặt lặp mà tất cả các tuần đều vướng lịch người đặt ở phòng khác bị từ chối 409, không có partialConflict
+not ok 14 - T5b (tiêu chí 5): đặt lặp mà tất cả các tuần đều vướng lịch người đặt ở phòng khác bị từ chối 409, không có partialConflict
+  ---
+  duration_ms: 18.6461
+  type: 'test'
+  location: 'E:\\BaiTap\\AIDrivenSoftwareDevelopment\\SS12\\homework-session-11-bank\\ex07\\app\\tests\\one-room-per-person.test.js:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    201 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/BaiTap/AIDrivenSoftwareDevelopment/SS12/homework-session-11-bank/ex07/app/tests/one-room-per-person.test.js:96:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 11
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 655.235

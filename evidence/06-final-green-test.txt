@@ -1,0 +1,130 @@
+﻿=== git log --oneline ===
+d3ca8d5 test: strengthen overlap tests against start-time-only weakness
+19d3b2d fix: enforce one-room-per-person rule on single and weekly bookings (GREEN)
+1cada93 test: add failing tests for one-room-per-person criteria (RED)
+36b6a1c docs: add one-room-per-person specification
+3b5b42c chore: initial baseline copied from starter-booking-app
+
+=== npm test (final) ===
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 201.1874
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 3.8
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 9.8667
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 15.8984
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 15.0388
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 9.3029
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 16.9393
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 3.0721
+  type: 'test'
+  ...
+# Subtest: T1 (tiêu chí 1): người khác đặt cùng giờ khác phòng thì được
+ok 9 - T1 (tiêu chí 1): người khác đặt cùng giờ khác phòng thì được
+  ---
+  duration_ms: 216.6655
+  type: 'test'
+  ...
+# Subtest: T2 (tiêu chí 2): cùng người đặt hai phòng cùng khung giờ bị từ chối 409 với thông báo khác lỗi trùng phòng
+ok 10 - T2 (tiêu chí 2): cùng người đặt hai phòng cùng khung giờ bị từ chối 409 với thông báo khác lỗi trùng phòng
+  ---
+  duration_ms: 16.066
+  type: 'test'
+  ...
+# Subtest: T3 (tiêu chí 3): cùng người đặt hai phòng ở khung giờ liền kề đều được nhận
+ok 11 - T3 (tiêu chí 3): cùng người đặt hai phòng ở khung giờ liền kề đều được nhận
+  ---
+  duration_ms: 26.3341
+  type: 'test'
+  ...
+# Subtest: T4 (tiêu chí 4): lịch đã hủy của cùng người không tính là đang giữ phòng
+ok 12 - T4 (tiêu chí 4): lịch đã hủy của cùng người không tính là đang giữ phòng
+  ---
+  duration_ms: 26.6043
+  type: 'test'
+  ...
+# Subtest: T5a (tiêu chí 5): đặt lặp vướng một tuần do người đặt đã giữ phòng khác báo xung đột, chưa lưu và có thể đặt tuần còn trống
+ok 13 - T5a (tiêu chí 5): đặt lặp vướng một tuần do người đặt đã giữ phòng khác báo xung đột, chưa lưu và có thể đặt tuần còn trống
+  ---
+  duration_ms: 20.422
+  type: 'test'
+  ...
+# Subtest: T5b (tiêu chí 5): đặt lặp mà tất cả các tuần đều vướng lịch người đặt ở phòng khác bị từ chối 409, không có partialConflict
+ok 14 - T5b (tiêu chí 5): đặt lặp mà tất cả các tuần đều vướng lịch người đặt ở phòng khác bị từ chối 409, không có partialConflict
+  ---
+  duration_ms: 9.9272
+  type: 'test'
+  ...
+# Subtest: T6a (bổ sung): giao nhau lệch giờ bắt đầu về sau (09:30–10:30 đè 09:00–10:00) bị từ chối 409
+ok 15 - T6a (bổ sung): giao nhau lệch giờ bắt đầu về sau (09:30–10:30 đè 09:00–10:00) bị từ chối 409
+  ---
+  duration_ms: 7.439
+  type: 'test'
+  ...
+# Subtest: T6b (bổ sung): giao nhau bắt đầu sớm hơn (08:30–09:30 đè 09:00–10:00) bị từ chối 409
+ok 16 - T6b (bổ sung): giao nhau bắt đầu sớm hơn (08:30–09:30 đè 09:00–10:00) bị từ chối 409
+  ---
+  duration_ms: 7.9775
+  type: 'test'
+  ...
+# Subtest: T6c (bổ sung): khung giờ bao trùm hoặc nằm lọt bên trong (08:30–10:30, 09:15–09:45) bị từ chối 409
+ok 17 - T6c (bổ sung): khung giờ bao trùm hoặc nằm lọt bên trong (08:30–10:30, 09:15–09:45) bị từ chối 409
+  ---
+  duration_ms: 10.0608
+  type: 'test'
+  ...
+# Subtest: T6d (bổ sung): đặt lặp hằng tuần vướng lệch giờ (09:30–10:30 đè 09:00–10:00) bị từ chối 409
+ok 18 - T6d (bổ sung): đặt lặp hằng tuần vướng lệch giờ (09:30–10:30 đè 09:00–10:00) bị từ chối 409
+  ---
+  duration_ms: 8.0898
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 478.6212
