@@ -79,6 +79,8 @@ export default function BookingForm({initialRoomId, initialDate}) {
       if (response.status === 409 && result.partialConflict) {
         setConflictModal({
           conflictDates: result.conflictDates || [],
+          ownerConflictDates: result.ownerConflictDates || [],
+          roomConflictDates: result.roomConflictDates || [],
           availableDates: result.availableDates || [],
         });
         return;
@@ -210,9 +212,15 @@ export default function BookingForm({initialRoomId, initialDate}) {
               Các ngày sau đã có lịch đặt trong khung giờ {form.startTime}–{form.endTime}:
             </p>
             <ul className="conflict-list">
-              {conflictModal.conflictDates.map((date) => (
-                <li key={date}>{formatDateVN(date)}</li>
-              ))}
+              {conflictModal.conflictDates.map((date) => {
+                const isOwnerConflict = conflictModal.ownerConflictDates.includes(date);
+                return (
+                  <li key={date}>
+                    {formatDateVN(date)}
+                    {isOwnerConflict ? ' (bạn đã có lịch đặt phòng khác)' : ' (phòng đã có người đặt)'}
+                  </li>
+                );
+              })}
             </ul>
             <p className="modal-body">
               Còn {conflictModal.availableDates.length} tuần trống. Bạn có muốn đặt các tuần còn trống không?

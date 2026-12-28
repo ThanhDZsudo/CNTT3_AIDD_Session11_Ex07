@@ -121,10 +121,15 @@ createServer(async (request, response) => {
     const clashStmt = db.prepare(
       "SELECT id FROM bookings WHERE room_id = ? AND date = ? AND status = 'booked' AND start_time < ? AND end_time > ?",
     );
+    const ownerClashStmt = db.prepare(
+      "SELECT id FROM bookings WHERE owner = ? AND date = ? AND status = 'booked' AND start_time < ? AND end_time > ?",
+    );
 
     if (!repeatWeekly) {
       const clash = clashStmt.get(roomId, date, endTime, startTime);
       if (clash) return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
+      const ownerClash = ownerClashStmt.get(owner, date, endTime, startTime);
+      if (ownerClash) return send(response, 409, {error: 'Bạn đã có lịch đặt phòng khác trong khung giờ này'});
       db.prepare("INSERT INTO bookings (room_id, owner, title, date, start_time, end_time, status) VALUES (?, ?, ?, ?, ?, ?, 'booked')").run(
         roomId, owner, title, date, startTime, endTime,
       );
@@ -137,24 +142,40 @@ createServer(async (request, response) => {
 
     const candidateDates = generateWeeklyDates(date, weeks);
     const conflictDates = [];
+    const roomConflictDates = [];
+    const ownerConflictDates = [];
     const availableDates = [];
     for (const candidateDate of candidateDates) {
       if (clashStmt.get(roomId, candidateDate, endTime, startTime)) {
         conflictDates.push(candidateDate);
+        roomConflictDates.push(candidateDate);
+      } else if (ownerClashStmt.get(owner, candidateDate, endTime, startTime)) {
+        conflictDates.push(candidateDate);
+        ownerConflictDates.push(candidateDate);
       } else {
         availableDates.push(candidateDate);
       }
     }
 
     if (availableDates.length === 0) {
-      return send(response, 409, {error: 'Tất cả các tuần được chọn đều đã có lịch đặt'});
+      const error = roomConflictDates.length === 0
+        ? 'Bạn đã có lịch đặt phòng khác trong khung giờ này ở tất cả các tuần được chọn'
+        : ownerConflictDates.length === 0
+          ? 'Tất cả các tuần được chọn đều đã có lịch đặt'
+          : 'Tất cả các tuần được chọn đều bị trùng phòng hoặc bạn đã có lịch ở phòng khác';
+      return send(response, 409, {error});
     }
 
     if (conflictDates.length > 0 && !skipConflicts) {
+      const error = roomConflictDates.length === 0
+        ? 'Một số tuần bạn đã có lịch đặt phòng khác trong khung giờ này'
+        : 'Một số tuần đã có lịch đặt';
       return send(response, 409, {
-        error: 'Một số tuần đã có lịch đặt',
+        error,
         partialConflict: true,
         conflictDates,
+        roomConflictDates,
+        ownerConflictDates,
         availableDates,
       });
     }
